@@ -1,0 +1,19 @@
+# Live op Weg
+
+> Live op Weg is een Nederlandse kaart voor actuele treinposities en stationsinformatie. Het onderscheidt ontvangen bronposities, afgeleide routes en onbekende gegevens.
+
+## Wat je ziet
+
+- Zoek een station op naam of code, of selecteer een trein of station op de kaart.
+- Wissel in het stationsbord tussen aankomsten en vertrekken. Het bord ververst ongeveer elke 15 seconden zolang het open staat en toont ontvangen ritgegevens tot 60 minuten vooruit.
+- Bekijk bij een trein maximaal vijf komende haltes of deel een link naar een treinnummer of station. Een treinlink werkt zolang het treinnummer in de actuele vloot aanwezig is.
+
+## Bronnen en beperkingen
+
+Het stationsbord gebruikt ontvangen NDOV InfoPlus-ritberichten en is geen volledige dienstregeling. Onbekende vertraging betekent niet dat een trein op tijd is. De verwachte route op de kaart wordt afgeleid uit ProRail/PDOK-spoorassen en geeft niet de exacte wisselstand of werkelijke routekeuze aan. Het overzicht van treinactiviteit zegt niets over reizigersdrukte. De kaart gebruikt online gegevens en is geen vervanging voor het actuele reisadvies van je vervoerder.
+
+## Officiële links
+
+- [Live op Weg openen](https://liveopweg.nl/): Interactieve kaart van Nederland.
+- [Projectdocumentatie](https://github.com/Clyvora/liveopweg#readme): Gegevensbronnen, stationsbord, verwachte route en technische documentatie.
+- [Clyvora](https://www.clyvora.tech/): Maker en andere openbare apps.
