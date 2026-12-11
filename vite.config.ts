@@ -52,6 +52,7 @@ export default defineConfig(async () => {
 
     return {
       optimizeDeps: { exclude: [] },
+      build: { chunkSizeWarningLimit: 1000 },
       css: { postcss: { plugins: [tailwindcss()] } },
       plugins: [vinext(), sites(), nitro({ preset: "vercel" })],
     };
@@ -62,6 +63,7 @@ export default defineConfig(async () => {
 
   return {
     optimizeDeps: { exclude: [] },
+    build: { chunkSizeWarningLimit: 1000 },
     server: {
       ...(isCodexSeatbeltSandbox
         ? { watch: { useFsEvents: false, usePolling: true } }
