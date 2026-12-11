@@ -7,7 +7,7 @@ const brandDirectory = new URL("brand/", publicDirectory);
 const previewDirectory = new URL("../output/playwright/", import.meta.url);
 const ink = "#101d40";
 const blue = "#102bb1";
-const white = "#fff8e8";
+const white = "#ffffff";
 const svg = (width, height, content, label = "Liveopweg") =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${label}"><title>${label}</title>${content}</svg>\n`;
 
