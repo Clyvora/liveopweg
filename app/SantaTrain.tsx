@@ -34,7 +34,7 @@ export function SantaTrain({ map, language }: { map: RefObject<MapLibreMap | nul
         : "De Kerstman rijdt een rondje door Nederland. Dit is een grapje, geen echte trein. Fijne kerst!";
       text.append(title, note);
 
-      const popup = new Popup({ className: "santaPopup", offset: 26, maxWidth: "240px" }).setDOMContent(text);
+      const popup = new Popup({ className: "santaPopup", offset: 19, maxWidth: "240px" }).setDOMContent(text);
       const marker = new Marker({ element: button, subpixelPositioning: true }).setLngLat(santaPosition(Date.now())).addTo(instance);
       button.addEventListener("click", event => {
         event.stopPropagation();
