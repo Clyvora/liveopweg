@@ -1,0 +1,7 @@
+.santaTrain { z-index:1; width:44px; height:50px; padding:0; border:0; background:none; cursor:pointer; }
+.santaTrain img { display:block; width:100%; height:100%; filter:drop-shadow(0 2px 2px #14253680); }
+.santaTrain:focus-visible { outline:3px solid #ffd126; outline-offset:2px; border-radius:12px; }
+.santaPopup .maplibregl-popup-content { padding:12px 34px 12px 14px; border-radius:12px; background:#fff; color:#16222d; }
+.santaPopup strong { display:block; font-size:14px; }
+.santaPopup span { display:block; margin-top:4px; font-size:13px; line-height:1.4; }
+.santaPopup .maplibregl-popup-close-button { width:30px; height:30px; color:#16222d; font-size:18px; }
