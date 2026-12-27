@@ -9,6 +9,9 @@ describe("vehicle portraits", () => {
     expect(busFrontUrl(" qbuzz ", 6414)).toBe("/buses/fronts/28.webp");
     expect(busFrontUrl("Qbuzz", "6522")).toBe("/buses/fronts/30.webp");
     expect(busFrontUrl("GVB", 433)).toBe("/buses/fronts/224.webp");
+    expect(busFrontUrl("Bravo (Arriva)", 30)).toBe("/buses/fronts/225.webp");
+    expect(busFrontUrl("RRReis (Transdev/Connexxion)", 1155)).toBe("/buses/fronts/227.webp");
+    expect(busFrontUrl("Arriva Limburg", 1155)).toBe("/buses/fronts/bus.webp");
     for (const result of [busFrontUrl(), busFrontUrl("Qbuzz"), busFrontUrl("GVB", "6414"),
       busFrontUrl("Qbuzz", "../6414"), busFrontUrl("Qbuzz", "9200")]) {
       expect(result).toBe("/buses/fronts/bus.webp");

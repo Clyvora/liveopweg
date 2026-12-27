@@ -14,7 +14,7 @@ it.skipIf(!chrome)("decodes the vehicle catalog in Chrome", () => {
     const images = ["public/buses/fronts", "public/trains/fronts"].flatMap(folder =>
       readdirSync(folder).filter(file => file.endsWith(".webp")).map(file =>
         pathToFileURL(join(folder, file)).href));
-    expect(images.length).toBeGreaterThanOrEqual(259);
+    expect(images.length).toBeGreaterThanOrEqual(263);
     const file = join(dir, "check.html");
     writeFileSync(file, '<!doctype html><title>loading</title>' +
       images.map(url => '<img width="32" height="32" src="' + url + '">').join("") +
