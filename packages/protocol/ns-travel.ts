@@ -7,6 +7,8 @@ export const travelPointSchema = z.object({
 });
 export const adviceLegSchema = z.object({
   id: z.string(), mode: z.string(), service: z.string(), trainNumber: z.string().nullable(),
+  busOperator: z.string().nullish(),
+  busVehicleNumber: z.union([z.string(), z.number().int().nonnegative()]).nullish(),
   origin: travelPointSchema, destination: travelPointSchema, cancelled: z.boolean(), messages: z.array(z.string()),
 });
 export const adviceResponseSchema = z.object({

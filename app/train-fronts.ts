@@ -13,7 +13,7 @@ const explicitFronts = {
   rrreis: { flirt: "rrreis-flirt", protos: "rrreis-protos" },
   rnet: { flirt: "rnet-flirt" },
   qbuzz: { gtw: "qbuzz-gtw" },
-  eurostar: { e320: "eurostar-e320", pbka: "eurostar-pbka" },
+  eurostar: { e320: "eurostar-e320", pbka: "eurostar-pbka", pba: "eurostar-pba" },
   db: { "ice 3neo": "ice-3neo", vectron: "db-vectron" },
   dbCargo: { "6400": "db-6400", de6400: "db-6400", "189": "db-189", "193": "db-193", vectron: "db-193" },
   vias: { flirt: "vias-flirt" },

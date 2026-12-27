@@ -6,6 +6,7 @@ import { useLanguage } from "./LanguageContext";
 import { requestAdvice } from "./travel-api";
 import { StationPicker } from "./StationPicker";
 import { useFavoriteStations } from "./useFavoriteStations";
+import { busFrontUrl } from "./bus-fronts";
 import { AppIcon } from "./Icons";
 import type { FollowedRoute } from "./saved-route";
 import { usePanelNow } from "./usePanelNow";
@@ -48,7 +49,12 @@ function AdviceCard({ journey, expanded, onToggle, liveTrainNumbers, onSelectTra
       {journey.messages.map((message, i) => <p key={i} className="uiNotice">{message}</p>)}
       {journey.legs.map((leg, index) => <section key={leg.id} className="uiAdviceLeg">
         {index > 0 && <p className="uiTransfer">{transfer(journey.legs[index - 1]!, leg, en)}</p>}
-        <strong>{leg.mode === "WALK" ? (en ? "Walk" : "Lopen") : leg.service} {leg.trainNumber}</strong>
+        <strong>
+          {leg.mode.toUpperCase() === "BUS" && (
+            <img src={busFrontUrl(leg.busOperator, leg.busVehicleNumber)} alt="" width={28} height={28}
+              decoding="async" style={{ display: "inline-block", verticalAlign: "middle", marginInlineEnd: 6 }} />
+          )}
+          {leg.mode === "WALK" ? (en ? "Walk" : "Lopen") : leg.service} {leg.trainNumber}</strong>
         {leg.cancelled && <span className="tpLate"> · {en ? "Cancelled" : "Vervalt"}</span>}
         <p><AdviceTime point={leg.origin} en={en} /> · {leg.origin.name}{platform(leg.origin, en)}</p>
         <p><AdviceTime point={leg.destination} en={en} /> · {leg.destination.name}{platform(leg.destination, en)}</p>
