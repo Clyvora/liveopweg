@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AppNavigation } from "../AppNavigation";
 import { useLanguage } from "../LanguageContext";
 import { useTheme } from "../ThemeContext";
+import { holidaysShown, onHolidaysChanged, showHolidays } from "../holidays";
 
 type IconName = "map" | "bell" | "settings" | "sun" | "globe" | "train";
 
@@ -27,6 +28,7 @@ export function SettingsScreen() {
     nav: "Main navigation", trains: "Trains", notifications: "Notifications", settings: "Settings",
     intro: "Adjust LiveOpWeg to suit you. Choose map layers directly on each map.",
     appearance: "Appearance", appearanceDetail: "Adjust how the site looks.", theme: "Color theme", savedDevice: "This choice is saved on this device.",
+    holidays: "Holiday decorations", holidaysDetail: "Fireworks at New Year and a festive train on other holidays.",
     light: "Light", dark: "Dark", languageTitle: "Language", languageDetail: "Choose the language used across the interface.", interface: "Interface",
     browserNotifications: "Browser notifications", browserNotificationsDetail: "Only for delays affecting the train you select.", delayNotifications: "Delay alerts", browserPermission: "Your browser may ask for permission first.",
     mapsFilters: "Maps and filters", mapsDetail: "Each map has the layers relevant to it.", trainMap: "Train map", trainMapDetail: "Trains, stations and tracks →", alertsMap: "Alerts map", alertsMapDetail: "Traffic, incidents and roadworks →",
@@ -35,11 +37,14 @@ export function SettingsScreen() {
     nav: "Hoofdnavigatie", trains: "Treinen", notifications: "Meldingen", settings: "Instellingen",
     intro: "Pas LiveOpWeg aan zoals jij het graag gebruikt. Kies kaartlagen direct op elke kaart.",
     appearance: "Weergave", appearanceDetail: "Pas het uiterlijk van de site aan.", theme: "Kleurthema", savedDevice: "Deze keuze wordt op dit apparaat bewaard.",
+    holidays: "Feestversiering", holidaysDetail: "Vuurwerk met oud en nieuw en een feesttrein op andere feestdagen.",
     light: "Licht", dark: "Donker", languageTitle: "Taal", languageDetail: "Kies de taal voor de interface.", interface: "Interface",
     browserNotifications: "Browsermeldingen", browserNotificationsDetail: "Alleen voor vertraging van de trein die je selecteert.", delayNotifications: "Vertragingsmeldingen", browserPermission: "Je browser vraagt mogelijk eerst om toestemming.",
     mapsFilters: "Kaarten en filters", mapsDetail: "Elke kaart heeft de lagen die daar relevant zijn.", trainMap: "Treinenkaart", trainMapDetail: "Treinen, stations en sporen →", alertsMap: "Meldingenkaart", alertsMapDetail: "Verkeer, incidenten en werkzaamheden →",
     notificationsOff: "Browsermeldingen voor geselecteerde treinen staan uit.", unsupported: "Deze browser ondersteunt geen meldingen.", permission: "Geef LiveOpWeg toestemming in je browserinstellingen om meldingen te ontvangen.", notificationsOn: "Meldingen over vertraging bij je geselecteerde trein staan aan.", storageError: "De browser kan deze meldingsinstelling nu niet opslaan. Je kunt LiveOpWeg blijven gebruiken zonder meldingen.",
   };
+  const holidays = useSyncExternalStore(onHolidaysChanged, holidaysShown, () => true);
+  const [holidayMessage, setHolidayMessage] = useState("");
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
   const [notificationMessage, setNotificationMessage] = useState("");
 
@@ -86,6 +91,8 @@ export function SettingsScreen() {
       <div className="settingsGrid">
         <section className="settingsCard"><div className="settingsCardHeading"><span className="settingsCardIcon"><Icon name="sun" /></span><div><h2>{copy.appearance}</h2><p>{copy.appearanceDetail}</p></div></div>
           <div className="settingsRow"><div><strong>{copy.theme}</strong><small>{copy.savedDevice}</small></div><div className="settingsChoices" role="group" aria-label={copy.theme}><button type="button" className={theme === "light" ? "selected" : ""} aria-pressed={theme === "light"} onClick={() => { if (theme !== "light") toggleTheme(); }}>{copy.light}</button><button type="button" className={theme === "dark" ? "selected" : ""} aria-pressed={theme === "dark"} onClick={() => { if (theme !== "dark") toggleTheme(); }}>{copy.dark}</button></div></div>
+          <div className="settingsRow"><div><strong>{copy.holidays}</strong><small>{copy.holidaysDetail}</small></div><button className={`settingsSwitch ${holidays ? "on" : ""}`} type="button" role="switch" aria-label={copy.holidays} aria-checked={holidays} onClick={() => { try { showHolidays(!holidays); setHolidayMessage(""); } catch { setHolidayMessage(copy.storageError); } }}><span aria-hidden="true" /></button></div>
+          {holidayMessage && <p className="settingsFeedback" role="status">{holidayMessage}</p>}
         </section>
         <section className="settingsCard"><div className="settingsCardHeading"><span className="settingsCardIcon"><Icon name="globe" /></span><div><h2>{copy.languageTitle}</h2><p>{copy.languageDetail}</p></div></div>
           <div className="settingsRow"><div><strong>{copy.interface}</strong><small>{copy.savedDevice}</small></div><div className="settingsChoices" role="group" aria-label={copy.languageTitle}><button type="button" className={language === "nl" ? "selected" : ""} aria-pressed={language === "nl"} onClick={() => setLanguage("nl")}>Nederlands</button><button type="button" className={language === "en" ? "selected" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>English</button></div></div>

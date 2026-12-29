@@ -47,7 +47,7 @@ import { AppIcon } from "./Icons";
 import { expectedRouteSchema, type ExpectedRoute } from "../packages/protocol/expected-route";
 import { PanelHost } from "./PanelHost";
 import { BlauwnetLayer, type RegionalTrainPosition } from "./BlauwnetLayer";
-import { SantaTrain } from "./SantaTrain";
+import { HolidayMap } from "./HolidayMap";
 import { RegionalTrainPanel } from "./RegionalTrainPanel";
 import { roadPlace } from "./road-presentation";
 import { openRadarConnection, type ConnectionState } from "./radar-connection";
@@ -1704,7 +1704,7 @@ export function MobilityDashboard({ mode = "trains" }: { mode?: "trains" | "aler
       <section className="workspace" id="main-content" tabIndex={-1} aria-label={uiCopy(isAlertsPage ? "Kaart met actuele wegmeldingen" : "Landelijk realtime treindashboard", language)}>
         <div className="mapWrap">
           <div ref={mapElement} className="liveMap" aria-label={uiCopy(isAlertsPage ? "Kaart van Nederland met wegmeldingen" : "Kaart van Nederland met actuele treinposities", language)} aria-busy={!mapReady ? "true" : undefined} />
-          {!isAlertsPage && mapReady && mapLayers.trains && <SantaTrain map={map} language={language} />}
+          {!isAlertsPage && mapReady && <HolidayMap map={map} language={language} trains={mapLayers.trains} />}
           {!isAlertsPage && mapReady && showBlauwnet && <BlauwnetLayer map={map} language={language} onUnavailable={setBlauwnetUnavailable} onPositions={setRegionalPositions} onSelect={selectRegionalTrain} />}
           {mapBackgroundUnavailable ? <div className="mapStatusNotice uiNotice" role="status"><strong>{language === "en" ? "Map background unavailable" : "Kaartachtergrond niet beschikbaar"}</strong><p>{language === "en" ? "The background cannot be loaded. Search and train information remain available. Try another map style." : "De achtergrond kan niet worden geladen. Zoeken en treininformatie blijven beschikbaar. Probeer een andere kaartweergave."}</p><button onClick={() => { setShowLayers(true); setShowMapStyles(true); }}>{language === "en" ? "Choose map style" : "Kies kaartweergave"}</button></div> : !isAlertsPage && mapLayers.trains && (connection !== "live" || !displayTrains.length) && <div className="mapStatusNotice" role="status">
             <strong>{connection === "offline" || connection === "herstellen" ? (language === "en" ? "Connection interrupted" : "Verbinding onderbroken") : (fleetReceived ? (language === "en" ? "No current train positions" : "Geen actuele treinposities") : (language === "en" ? "Loading live trains" : "Live treinen ophalen"))}</strong>
