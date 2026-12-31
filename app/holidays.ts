@@ -25,12 +25,16 @@ function weekdayFrom(date: number, weekday: number) {
   return date + (weekday - new Date(date).getUTCDay() + 7) % 7 * dayMs;
 }
 
+/** The holiday asked for with `?feest=`, only on a local machine or network. */
+export function holidayPreview(location: Pick<Location, "hostname" | "search">): Holiday | null {
+  const preview = local.test(location.hostname) ? new URLSearchParams(location.search).get("feest") : null;
+  return preview && Object.hasOwn(holidayPreviews, preview) ? holidayPreviews[preview]! : null;
+}
+
 /** The holiday of today in the Netherlands, if there is one. */
 export function holidayAt(now: number, location: Pick<Location, "hostname" | "search">): Holiday | null {
-  if (local.test(location.hostname)) {
-    const preview = new URLSearchParams(location.search).get("feest");
-    if (preview && Object.hasOwn(holidayPreviews, preview)) return holidayPreviews[preview]!;
-  }
+  const preview = holidayPreview(location);
+  if (preview) return preview;
   const [year, month, day] = calendar.format(now).split("-").map(Number) as [number, number, number];
   const today = Date.UTC(year, month - 1, day);
   const between = (from: number, to: number) => today >= from && today <= to;
@@ -99,10 +103,32 @@ export const holidayRides: Record<Exclude<Holiday, "newyear">, Ride> = {
     en: { label: "Santa's train, a Christmas joke", title: "Ho ho ho! Santa's train", text: "Santa is taking a trip around the Netherlands. This is a joke, not a real train. Merry Christmas!" } },
 };
 
-/** The year that begins at midnight, or the one that just did. */
+/** The year that begins at midnight, or the one that just did, and the seconds until then. */
 export function newYear(now: number) {
   const [year, month] = calendar.format(now).split("-").map(Number) as [number, number];
-  return { year: month === 1 ? year : year + 1, started: month === 1 };
+  const next = month === 1 ? year : year + 1;
+  // In winter midnight in the Netherlands is 23:00 UTC.
+  const seconds = Math.ceil((Date.UTC(next - 1, 11, 31, 23) - now) / 1_000);
+  return { year: next, started: month === 1, seconds: Math.max(0, seconds) };
+}
+
+/** Milliseconds between rockets: rare on the day itself, busier in the last minute and in the first ten minutes of the year. */
+export function newYearPause(left: number, since: number) {
+  if (since >= 0) return since < 600 ? 4_500 : 45_000;
+  return left > 60 ? 45_000 : 1_400 + Math.max(0, left - 10) / 50 * 3_100;
+}
+
+/** Hours, minutes and seconds, such as 08:05:09. */
+export function countdown(seconds: number) {
+  return [Math.floor(seconds / 3_600), Math.floor(seconds / 60) % 60, seconds % 60].map(part => String(part).padStart(2, "0")).join(":");
+}
+
+/** `?nog=15` on a local machine or network moves the clock to 15 seconds before the new year, to see midnight early. */
+export function newYearShift(now: number, location: Pick<Location, "hostname" | "search">) {
+  const left = new URLSearchParams(location.search).get("nog");
+  if (!left || !/^\d{1,5}$/.test(left) || !local.test(location.hostname)) return 0;
+  const year = Number(calendar.format(now).slice(0, 4));
+  return Date.UTC(year, 11, 31, 23) - Number(left) * 1_000 - now;
 }
 
 const settingKey = "liveopweg-holidays";

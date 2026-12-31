@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { easterSunday, holidayAt, holidayRides, newYear, southRoute, steamerRoute } from "./holidays";
+import { sparkAt } from "./fireworks";
+import { countdown, easterSunday, holidayAt, holidayRides, newYear, newYearPause, newYearShift, southRoute, steamerRoute } from "./holidays";
 import { santaRoute } from "./santa-train";
 
 const live = { hostname: "www.liveopweg.nl", search: "?feest=kerst" };
@@ -29,8 +30,31 @@ describe("holidays", () => {
     expect(holidayAt(summer, { hostname: "localhost", search: "?feest=toString" })).toBeNull();
   });
   it("names the right year", () => {
-    expect(newYear(Date.parse("2026-12-31T22:59:00Z"))).toEqual({ year: 2027, started: false });
-    expect(newYear(Date.parse("2026-12-31T23:01:00Z"))).toEqual({ year: 2027, started: true });
+    expect(newYear(Date.parse("2026-12-31T22:59:00Z"))).toEqual({ year: 2027, started: false, seconds: 60 });
+    expect(newYear(Date.parse("2026-12-31T23:01:00Z"))).toEqual({ year: 2027, started: true, seconds: 0 });
+    expect(newYear(Date.parse("2026-12-31T22:59:59.500Z")).seconds).toBe(1);
+    expect(countdown(newYear(Date.parse("2026-12-31T07:00:00Z")).seconds)).toBe("16:00:00");
+  });
+
+  it("moves the clock only on a local machine", () => {
+    const now = Date.parse("2026-12-31T12:00:00Z");
+    expect(newYear(now + newYearShift(now, { hostname: "localhost", search: "?nog=12" })).seconds).toBe(12);
+    expect(newYearShift(now, { hostname: "liveopweg.nl", search: "?nog=12" })).toBe(0);
+  });
+
+  it("keeps rockets rare until the last minute", () => {
+    expect(newYearPause(3_600, -3_600)).toBe(45_000);
+    expect(newYearPause(60, -60)).toBe(4_500);
+    expect(newYearPause(10, -10)).toBe(1_400);
+    expect(newYearPause(0, 60)).toBe(4_500);
+    expect(newYearPause(0, 7_200)).toBe(45_000);
+  });
+
+  it("lets sparks spread out first and fall afterwards", () => {
+    const spark = { x: 1, y: 0 };
+    expect(sparkAt(spark, 0, 2.7, .5)).toEqual({ x: 0, y: 0 });
+    expect(sparkAt(spark, .5, 2.7, .5).x).toBeGreaterThan(.7);
+    expect(sparkAt(spark, 2, 2.7, .5).y).toBeGreaterThan(.7);
   });
   it("drives closed rounds without jumps", () => {
     for (const [lng, lat] of santaRoute) {

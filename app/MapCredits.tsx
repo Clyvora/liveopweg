@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import type { BaseMapKey } from "./radar-basemaps";
 import { guidePath } from "./site";
 
-export function MapCredits({ baseMap, roadMap, language, mapReady }: {
-  baseMap: BaseMapKey; roadMap: boolean; language: string; mapReady: boolean;
+export function MapCredits({ baseMap, roadMap, language, mapReady, newYear }: {
+  baseMap: BaseMapKey; roadMap: boolean; language: string; mapReady: boolean; newYear?: boolean;
 }) {
   const en = language === "en";
   const [choice, setChoice] = useState<boolean | null>(null);
@@ -35,6 +35,7 @@ export function MapCredits({ baseMap, roadMap, language, mapReady }: {
         {baseMap === "light" && <> · <a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles</>}
       </>}
       <span>{roadMap ? (en ? "Road alerts: NDW and data providers" : "Wegmeldingen: NDW en leveranciers") : "ProRail / PDOK (CC0)"}</span>
+      {newYear && <span><a href="/audio/nieuwjaar/bronnen.txt">{en ? "Countdown voices" : "Stemmen aftelling"}</a> · GerardM, Jcwf, Marcel coenders · Wikimedia Commons (CC BY, CC BY-SA) · <a href="https://sonilo.com">Music by Sonilo</a></span>}
       {!roadMap && <Link href={guidePath}>{en ? "About the train radar (Dutch)" : "Over de treinradar"}</Link>}
     </div>
   </>;
