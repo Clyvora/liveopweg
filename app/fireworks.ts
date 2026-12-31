@@ -15,10 +15,10 @@ type Spark = { x: number; y: number; late: number };
 type Burst = { place: readonly [number, number]; at: number; kind: Kind; colors: readonly [string, string]; size: number; lean: number; sparks: Spark[] };
 type Writing = { at: number; ms: number; formMs: number; grain: number; points: { x: number; y: number; late: number; drift: number }[] };
 const kinds: Record<Kind, { ms: number; drag: number; fall: number; tail: number; count: number }> = {
-  peony: { ms: 2_000, drag: 2.7, fall: .5, tail: .16, count: 90 },
-  willow: { ms: 3_400, drag: 2, fall: .75, tail: .55, count: 70 },
-  ring: { ms: 1_800, drag: 2.7, fall: .4, tail: .12, count: 44 },
-  crackle: { ms: 2_300, drag: 3, fall: .4, tail: .1, count: 100 },
+  peony: { ms: 2_000, drag: 2.7, fall: .5, tail: .16, count: 56 },
+  willow: { ms: 3_400, drag: 2, fall: .75, tail: .55, count: 40 },
+  ring: { ms: 1_800, drag: 2.7, fall: .4, tail: .12, count: 32 },
+  crackle: { ms: 2_300, drag: 3, fall: .4, tail: .1, count: 60 },
 };
 
 /** Where a spark is after some seconds, in parts of the size of the burst: air slows it down and gravity pulls it. */
@@ -52,7 +52,7 @@ export function startFireworks(map: MapLibreMap) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const phone = window.matchMedia("(pointer: coarse)").matches;
   const pick = <T,>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)]!;
-  let width = 0, height = 0, frame = 0, drawnAt = 0, nextAt = 0, empty = true, pause = 45_000, busyUntil = 0, busyPause = 300, mostBursts = 6, pace = 16;
+  let width = 0, height = 0, frame = 0, drawnAt = 0, nextAt = 0, empty = true, pause = 180_000, busyUntil = 0, busyPause = 300, mostBursts = 3, pace = 16;
   let bursts: Burst[] = [];
   let writing: Writing | null = null;
 
@@ -221,19 +221,11 @@ export function startFireworks(map: MapLibreMap) {
     // A slow computer gets fewer rockets at the same time instead of a jerky map.
     if (!empty && now - drawnAt < 250) {
       pace += (now - drawnAt - pace) * .06;
-      if (pace > (phone ? 46 : 25)) { mostBursts = Math.max(3, mostBursts - 1); pace = 16; }
+      if (pace > (phone ? 46 : 25)) { mostBursts = Math.max(2, mostBursts - 1); pace = 16; }
     }
     drawnAt = now;
     if (now >= nextAt) {
-      // On a quiet moment one or two rockets go up together, and then it is dark for a while.
-      if (now >= busyUntil && pause > 5_000) {
-        busyUntil = now + 700;
-        busyPause = 600;
-        nextAt = now + busyPause;
-      } else {
-        const every = now < busyUntil ? busyPause : pause;
-        nextAt = now + every * (.5 + Math.random());
-      }
+      nextAt = now + (now < busyUntil ? busyPause : pause) * (.75 + Math.random() * .5);
       const burst = bursts.length < mostBursts ? launch(now) : null;
       if (burst) bursts.push(burst);
     }
@@ -245,7 +237,7 @@ export function startFireworks(map: MapLibreMap) {
     bursts.forEach(burst => drawBurst(burst, now - burst.at));
     if (writing) drawWriting(writing, now - writing.at);
   };
-  nextAt = performance.now() + 5_000;
+  nextAt = performance.now() + 20_000;
   map.on("resize", resize);
   frame = requestAnimationFrame(tick);
   return {

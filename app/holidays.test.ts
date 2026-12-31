@@ -43,11 +43,11 @@ describe("holidays", () => {
   });
 
   it("keeps rockets rare until the last minute", () => {
-    expect(newYearPause(3_600, -3_600)).toBe(45_000);
-    expect(newYearPause(60, -60)).toBe(4_500);
-    expect(newYearPause(10, -10)).toBe(1_400);
-    expect(newYearPause(0, 60)).toBe(4_500);
-    expect(newYearPause(0, 7_200)).toBe(45_000);
+    expect(newYearPause(3_600, -3_600)).toBe(180_000);
+    expect(newYearPause(60, -60)).toBe(10_000);
+    expect(newYearPause(10, -10)).toBe(3_000);
+    expect(newYearPause(0, 60)).toBe(15_000);
+    expect(newYearPause(0, 7_200)).toBe(180_000);
   });
 
   it("lets sparks spread out first and fall afterwards", () => {

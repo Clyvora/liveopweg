@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { startFireworks, type Fireworks } from "./fireworks";
+import { startFireworks } from "./fireworks";
 import { newYearSound } from "./new-year-sound";
 import { countdown, holidayAt, holidayPreview, holidayRides, holidaysShown, newYear, newYearPause, newYearShift, onHolidaysChanged, showHolidays, type Holiday } from "./holidays";
 import "./holidays.css";
@@ -39,7 +39,6 @@ function NewYear({ map, language }: { map: RefObject<MapLibreMap | null>; langua
   const [shift] = useState(() => newYearShift(Date.now(), window.location));
   const [state, setState] = useState(() => newYear(Date.now() + shift));
   const [quiet, setQuiet] = useState(() => { try { return localStorage.getItem(quietKey) === "on"; } catch { return false; } });
-  const show = useRef<Fireworks | null>(null);
   const sound = useRef<ReturnType<typeof newYearSound> | null>(null);
   const en = language === "en";
 
@@ -48,7 +47,6 @@ function NewYear({ map, language }: { map: RefObject<MapLibreMap | null>; langua
     const instance = map.current;
     const fireworks = instance && startFireworks(instance);
     if (!fireworks) return;
-    show.current = fireworks;
     const audio = newYearSound();
     sound.current = audio;
     try { audio.mute(localStorage.getItem(quietKey) === "on"); } catch { /* Sound stays on. */ }
@@ -71,7 +69,7 @@ function NewYear({ map, language }: { map: RefObject<MapLibreMap | null>; langua
         audio.count(0);
         reveal = window.setTimeout(() => {
           fireworks.write(String(next.year), 11_000);
-          fireworks.volley(60_000, 750);
+          fireworks.volley(20_000, 1_600);
           audio.celebrate();
         }, 850);
       } else if (!next.started && next.seconds <= 10) {
@@ -87,7 +85,6 @@ function NewYear({ map, language }: { map: RefObject<MapLibreMap | null>; langua
       window.removeEventListener("keydown", touched);
       fireworks.stop();
       audio.stop();
-      show.current = null;
       sound.current = null;
     };
   }, [map, shift]);
@@ -97,13 +94,10 @@ function NewYear({ map, language }: { map: RefObject<MapLibreMap | null>; langua
   if (!started && seconds <= 10) return null;
   const soundLabel = quiet ? (en ? "Turn on the sound at midnight" : "Geluid om middernacht aanzetten") : (en ? "Turn off the sound at midnight" : "Geluid om middernacht uitzetten");
   return <div className="newYear">
-    <button type="button" className="newYearClock" title={en ? "Launch fireworks" : "Vuurwerk afsteken"} onClick={() => {
-      show.current?.volley(1_500, 450);
-      if (started || seconds > 16) show.current?.write(String(year), 5_000);
-    }}>
+    <div className="newYearClock">
       {started ? <strong>{en ? `Happy ${year}` : `Gelukkig ${year}`}</strong>
         : <><span>{year}</span><strong role="timer">{countdown(seconds)}</strong></>}
-    </button>
+    </div>
     <button type="button" className="newYearTool" aria-pressed={!quiet} aria-label={soundLabel} title={soundLabel} onClick={() => {
       setQuiet(!quiet);
       try { localStorage.setItem(quietKey, quiet ? "off" : "on"); } catch { /* Only for this visit. */ }

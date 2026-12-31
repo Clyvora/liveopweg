@@ -8,7 +8,7 @@
 .holidayPopup button:not(.maplibregl-popup-close-button) { min-height:44px; margin-top:4px; padding:0; border:0; background:none; color:#1958ed; font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
 .newYear { position:absolute; bottom:22px; left:50%; z-index:3; display:flex; align-items:center; transform:translateX(-50%); padding-right:4px; border:1px solid #ffffff24; border-radius:22px; background:#14171cf2; color:#fff; box-shadow:0 4px 16px #0006; }
 .newYear button { display:flex; align-items:center; height:42px; border:0; border-radius:21px; background:none; color:inherit; cursor:pointer; }
-.newYearClock { gap:9px; padding:0 8px 0 17px; font-size:15px; white-space:nowrap; }
+.newYearClock { display:flex; align-items:center; height:42px; gap:9px; padding:0 8px 0 17px; font-size:15px; white-space:nowrap; }
 .newYearClock span { color:#ffd126; font-weight:700; }
 .newYearClock strong { font-weight:600; font-variant-numeric:tabular-nums; }
 .newYearTool { justify-content:center; width:36px; padding:0; color:#b9c0cc !important; }

@@ -114,8 +114,8 @@ export function newYear(now: number) {
 
 /** Milliseconds between rockets: rare on the day itself, busier in the last minute and in the first ten minutes of the year. */
 export function newYearPause(left: number, since: number) {
-  if (since >= 0) return since < 600 ? 4_500 : 45_000;
-  return left > 60 ? 45_000 : 1_400 + Math.max(0, left - 10) / 50 * 3_100;
+  if (since >= 0) return since < 600 ? 15_000 : 180_000;
+  return left > 60 ? 180_000 : 3_000 + Math.max(0, left - 10) / 50 * 7_000;
 }
 
 /** Hours, minutes and seconds, such as 08:05:09. */
